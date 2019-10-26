@@ -33,7 +33,7 @@
 
 ** Codeasy는 학술/대학/기업/공공기관 등과 연계하여 오프라인 수업 과정을 통해 학습자들이 웹 기본 기술에 이어 풀 스택 개발을 이해 할 수 있도록 직접 지원합니다. (별도 공지 예정)
 
-The Fastest way to build an app, 
+The fastest way to build an app, 
 Codeasy.org with Meteorjs.
 
 
