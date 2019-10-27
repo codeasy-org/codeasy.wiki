@@ -17,7 +17,7 @@ MongoDB에서는 일반적인 데이터베이스에서 테이블이라 부르는
 자신이 생성한 MongoDB 콜렉션 변수에 insert() 함수를 통해 원하는 형태의 JSON데이터를 직접 저장합니다.
 
     Posts.insert({
-      createdAt: new Date(),   //원하는 구조의 JSON 데이터
+      createdAt: new Date(),   //생성날짜 등 원하는 구조의 JSON 데이터
       ...
       ...
     });
@@ -30,6 +30,12 @@ insert() 함수가 실행되면 그 실행 결과로 저장 된 해당 _id 값�
 
 
 ### Find
+데이터를 콜렉션에 저장하고나면 언제든 해당 데이터에 접근 할 수 있습니다.
+
 #### FindOne()
+    var saved_id = Posts.insert({...});
+    var post = Posts.findOne({_id: saved_id});
 
+상기 코드는 Posts 콜렉션에 임의의 데이터를 저장 한 후 _id를 획득하여, 이를 통해 다시 해당 데이터를 가져오는 내용입니다. 
 
+여기에서 사용 된 findOne() 함수는 1개의 JSON 데이터만 가져오는 
