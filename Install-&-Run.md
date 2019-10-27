@@ -1,0 +1,7 @@
+- Meteor 플랫폼 설치: 윈도우/Mac/Linux 해당 OS 버전을 설치합니다.([Install Meteor](https://www.meteor.com/install))
+- Codeasy 프로젝트 다운로드/Clone: Codeasy Github에서 최신 Codeasy 프로젝트를 zip파일로 다운로드 후 압축해제 혹은 git을 이용해 clone 합니다.([Codesy Github](https://github.com/codeasy-org/codeasy))
+- Terminal을 실행합니다. (Windows의 경우 CMD 명령창)
+  - 프로젝트 디렉토리로 이동합니다. (cd /프로젝트설치경로/
+  - Meteor 플랫폼을 실행합니다. (meteor)
+- 익스플로러/크롬/사파리 등의 Browser에서 http://localhost:3000 을 접속해서 프로젝트가 잘 구동 되었는지 확인합니다.
+  - Welcome 페이지가 보이지 않을경우 위 과정을 반복 합니다.
