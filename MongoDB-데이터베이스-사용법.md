@@ -1,7 +1,6 @@
 ## 프로젝트 구동 == MognoDB 구동
-프로젝트 설치 시 MongoDB 데이터베이스가 함께 설치 되었고, meteor 명령어를 통해 프로젝트를 구동하는 동시에 내장 MongoDB 데이터베이스 역시 함께 구동됩니다. 
-
-프로젝트의 구동 시 포트를 설정하지 않으면 기본적으로 3000번의 포트를 프로젝트가 사용하게 되고, 내장 MongoDB는 여기에 1을 더한 3001번에서 함께 구동 됩니다. 즉, 만약 프로젝트의 실행 시 포트를 --port 8080 옵션을 통해 해당 포트로 실행 한다면 내장 MongoDB는 8081의 포트번호를 갖게 됩니다.
+MongoDB 데이터베이스는 프로젝트 설치 시 이미 함께 설치 되어있으며, meteor 명령어를 통해 프로젝트를 구동하는 동시에 MongoDB 데이터베이스 역시 함께 구동됩니다.
+프로젝트의 구동 시 포트를 설정하지 않으면 기본적으로 3000번의 포트를 프로젝트를 사용하게 되고, 내장 MongoDB는 여기에 1을 더한 3001번에서 함께 구동 됩니다. 
 
 [기본 API] [MongoDB API 참조](https://docs.mongodb.com/manual/crud/)
 * Anywhere: new Meteor.Collection(name, [options])  # options: connection, idGeneration, transform
@@ -38,7 +37,7 @@ insert() 함수가 실행되면 그 실행 결과로 저장 된 해당 _id 값�
 데이터를 콜렉션에 저장하고나면 언제든 해당 데이터에 접근 할 수 있습니다.
 현재 데이터베이스에 아래와 같은 형식의 데이터가 저장되어 있다고 가정하고 설명합니다.
 
-    {
+    {   // 이러한 형식의 데이터가 복수가 저장 되어 있다고 가정.
       createdAt: new Date(),
       title: 'Hello World',
       message: 'Welcome to my world!'
@@ -64,6 +63,7 @@ find 명령의 파라미터의 첫번째 Object는 위와 같이 검색 항목�
 
 ### Update
 특정 데이터의 값을 업데이트 할 때 사용합니다. 파라미터의 첫번째 Object로 조건을, 두번째 Object로 변환 할 데이터를 전달 합니다.
+
     var post_id = Posts.insert({...});
     post.name = 'Jane Doe'
     Posts.update({_id: post_id}, post);
@@ -72,6 +72,7 @@ find 명령의 파라미터의 첫번째 Object는 위와 같이 검색 항목�
 
 ### Remove
 특정 데이터를 지울 때 사용합니다. 파라미터의 첫번째 Object로 조건을, 두번째 Object로 일치하는 데이터가 복수 일 경우 어떻게 처리 할지를 결정합니다.
+
     Posts.remove({_id: post_id});                        // post_id에 해당하는 데이터를 1개만 지웁니다.
     Posts.remove({name: 'John Doe'}, {multi: true});     // name항목이 'John Doe'인 전체 데이터를 모두 지웁니다.
 
