@@ -19,19 +19,21 @@ MongoDB에서는 MySQL과 같은 일반적인 RDBMS 데이터베이스에서 테
 
 즉, 이제 Posts 변수를 통해 클라이언트 혹은 서버의 js 파일 중 어디에서나 DB의 Posts 콜레션에 접근하여 사용 할 수 있습니다.
 
-
+위에서 테스트 Posts 콜렉션을 생성 했다면, 아래 코드들을 server/main.js의 startup() 함수 내부에서 테스트 가능합니다.
+    Meteor.startup(function() {
+      // code to run on server at startup
+      // 아래 코드들을 이 부분에 입력하면서 테스트 해 볼 수 있습니다.
+    });
 ### Insert
 자신이 생성한 MongoDB 콜렉션 변수에 insert() 함수를 통해 원하는 형태의 JSON데이터를 직접 저장합니다.
 
-    var post_id = Posts.insert({
+    var post_id = Posts.insert({ 
       createdAt: new Date(),   //생성날짜 등 원하는 구조의 JSON 데이터
-      ...
+      title: ...                      
       ...
     });
 
-저장 시 _id를 key로 하는 랜덤한 값의 UUID가 JSON데이터에 자동으로 포함되어 저장 됩니다. 이는 해당 데이터를 식별하는 유일한 Key로 향후 데이터를 다룰때 활용 됩니다.
-insert() 함수가 실행되면 그 실행 결과로 저장 된 해당 _id 값이 return 됩니다. 즉, 저장 직후 위와 같이 post_id에 반환 값을 저장하여 방금 저장 된 데이터의 _id 값을 획득 후 활용 가능합니다.
-
+위와 같이 데이터를 저장 시, 랜덤한 값의 UUID 데이터가 _id라는 값으로 JSON 데이터에 자동으로 포함되어 저장 되며, 이는 insert() 함수의 반환값으로 전달 되어 해당 데이터를 식별하는 유일한 Key로 향후 해당 데이터를 다룰 때 활용 가능 합니다.
 
 ### Find
 데이터를 콜렉션에 저장하고나면 언제든 해당 데이터에 접근 할 수 있습니다.
@@ -49,6 +51,9 @@ insert() 함수가 실행되면 그 실행 결과로 저장 된 해당 _id 값�
 
 상기 코드는 이름이 'John Doe'인 데이터를 전체 검색하기 때문에 writer 항목이 'John Doe'로 되어 있는 전체 문서에 해당하는 조건이지만,
 findOne()은 1개의 데이터만 반환하기 때문에 가장 먼저 검색 된 JSON 데이터만 반환하게 됩니다.
+
+만약 위에서 보았던 insert() 예제와 같이 post_id 값을 알 수 있다면, 다음과 같이 사용하여 정확하게 해당 데이터를 식별하여 가져올 수 있을 것입니다.
+    Posts.findOne({_id: post_id});
 
 #### FindAll()
     Posts.findAll({writer: 'John Doe'});
